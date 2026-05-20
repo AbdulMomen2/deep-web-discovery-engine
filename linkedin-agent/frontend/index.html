@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LinkedIn Lead Pipeline</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="header-left">
+      <svg class="logo" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      </svg>
+      <span class="app-title">LinkedIn Lead Pipeline</span>
+    </div>
+    <div class="header-right">
+      <!-- Token usage widget -->
+      <div class="token-widget" id="tokenWidget" title="Session token usage &amp; cost">
+        <span class="token-icon">⚡</span>
+        <span class="token-label" id="tokenLabel">0 tokens</span>
+        <span class="token-cost" id="tokenCost">$0.0000</span>
+        <button class="token-reset" id="tokenReset" title="Reset counter">↺</button>
+      </div>
+      <span class="status-badge" id="statusBadge">Connecting…</span>
+      <button class="btn btn-outline" id="exportBtn" disabled>⬇ Export CSV</button>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <!-- Global model selector -->
+      <div class="model-bar">
+        <label for="modelSelect">🤖 Parse model</label>
+        <select id="modelSelect">
+          <option value="gpt-4o-mini" selected>gpt-4o-mini  (fast · cheap)</option>
+          <option value="gpt-4o">gpt-4o  (best quality)</option>
+          <option value="gpt-4-turbo">gpt-4-turbo</option>
+          <option value="gpt-3.5-turbo">gpt-3.5-turbo  (cheapest)</option>
+          <option value="o1-mini">o1-mini</option>
+          <option value="o3-mini">o3-mini</option>
+        </select>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="people">👤 People</button>
+        <button class="tab" data-tab="search">🔍 Search</button>
+        <button class="tab" data-tab="company">🏢 Company</button>
+        <button class="tab" data-tab="jobs">💼 Jobs</button>
+      </nav>
+
+      <!-- ── People tab ── -->
+      <div class="tab-panel active" id="tab-people">
+        <label>Profile URLs or usernames <span class="hint">one per line</span></label>
+        <textarea id="usernamesInput" rows="6"
+          placeholder="williamhgates&#10;https://www.linkedin.com/in/satyanadella/&#10;elonmusk"></textarea>
+        <div class="link-hint">Accepts full LinkedIn URLs or bare usernames</div>
+        <label>Sections</label>
+        <div class="checkboxes">
+          <label><input type="checkbox" name="section" value="experience" checked> Experience</label>
+          <label><input type="checkbox" name="section" value="education" checked> Education</label>
+          <label><input type="checkbox" name="section" value="skills"> Skills</label>
+          <label><input type="checkbox" name="section" value="contact_info" checked> Contact</label>
+          <label><input type="checkbox" name="section" value="posts"> Posts</label>
+          <label><input type="checkbox" name="section" value="certifications"> Certs</label>
+        </div>
+        <label class="row"><input type="checkbox" id="parsePeople" checked> Parse with AI</label>
+        <label class="row"><input type="checkbox" id="savePeople" checked> Save to disk</label>
+        <button class="btn btn-primary run-btn" id="runPeople">▶ Scrape Profiles</button>
+      </div>
+
+      <!-- ── Search tab ── -->
+      <div class="tab-panel" id="tab-search">
+        <label>Keywords</label>
+        <input type="text" id="searchKeywords" placeholder="Python developer"/>
+        <label>Location <span class="hint">optional</span></label>
+        <input type="text" id="searchLocation" placeholder="Berlin"/>
+        <label>Max results</label>
+        <input type="number" id="searchMax" value="5" min="1" max="50"/>
+        <label>Sections</label>
+        <input type="text" id="searchSections" value="experience,education,contact_info"/>
+        <label class="row"><input type="checkbox" id="parseSearch" checked> Parse with AI</label>
+        <label class="row"><input type="checkbox" id="saveSearch" checked> Save to disk</label>
+        <button class="btn btn-primary run-btn" id="runSearch">▶ Search &amp; Scrape</button>
+      </div>
+
+      <!-- ── Company tab ── -->
+      <div class="tab-panel" id="tab-company">
+        <label>Company URLs or slugs <span class="hint">one per line</span></label>
+        <textarea id="companyInput" rows="5"
+          placeholder="anthropic&#10;https://www.linkedin.com/company/microsoft/&#10;openai"></textarea>
+        <div class="link-hint">Accepts full LinkedIn URLs or bare company slugs</div>
+        <label>Extra sections</label>
+        <div class="checkboxes">
+          <label><input type="checkbox" id="companyPosts"> Posts</label>
+          <label><input type="checkbox" id="companyJobs"> Jobs</label>
+        </div>
+        <label class="row"><input type="checkbox" id="parseCompany" checked> Parse with AI</label>
+        <label class="row"><input type="checkbox" id="saveCompany" checked> Save to disk</label>
+        <button class="btn btn-primary run-btn" id="runCompany">▶ Scrape Companies</button>
+      </div>
+
+      <!-- ── Jobs tab ── -->
+      <div class="tab-panel" id="tab-jobs">
+        <label>Keywords</label>
+        <input type="text" id="jobKeywords" placeholder="software engineer"/>
+        <label>Location <span class="hint">optional</span></label>
+        <input type="text" id="jobLocation" placeholder="Remote"/>
+        <label>Work type</label>
+        <select id="jobWorkType">
+          <option value="">Any</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="on_site">On-site</option>
+        </select>
+        <label>Date posted</label>
+        <select id="jobDatePosted">
+          <option value="">Any</option>
+          <option value="past_24_hours">Past 24h</option>
+          <option value="past_week">Past week</option>
+          <option value="past_month">Past month</option>
+        </select>
+        <label class="row"><input type="checkbox" id="jobEasyApply"> Easy Apply only</label>
+        <label class="row"><input type="checkbox" id="parseJobs" checked> Parse with AI</label>
+        <label class="row"><input type="checkbox" id="saveJobs" checked> Save to disk</label>
+        <button class="btn btn-primary run-btn" id="runJobs">▶ Search Jobs</button>
+      </div>
+
+    </aside>
+
+    <!-- Main area -->
+    <main class="main">
+
+      <!-- Log panel -->
+      <div class="log-panel" id="logPanel">
+        <div class="log-header">
+          <span>Pipeline log</span>
+          <button class="log-clear" id="logClear">Clear</button>
+        </div>
+        <div class="log-body" id="logBody"></div>
+      </div>
+
+      <!-- Results + Output files tabs -->
+      <div class="results-area">
+
+        <div class="results-header" id="resultsHeader">
+          <div class="results-tabs">
+            <button class="rtab active" data-rtab="data">Results</button>
+            <button class="rtab" data-rtab="files">📁 Saved Files</button>
+            <button class="rtab" data-rtab="tokens">⚡ Tokens</button>
+          </div>
+          <div class="results-meta">
+            <span id="resultsCount"></span>
+            <div class="view-toggle">
+              <button class="view-btn active" id="viewTable">Table</button>
+              <button class="view-btn" id="viewJson">JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data panel -->
+        <div class="rtab-panel active" id="rtab-data">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <p>Configure a pipeline job on the left and click Run.</p>
+          </div>
+          <div id="loadingState" class="loading-state" style="display:none">
+            <div class="spinner"></div>
+            <p id="loadingMsg">Running pipeline…</p>
+          </div>
+          <div id="tableView" style="display:none">
+            <div class="table-wrap">
+              <table id="resultsTable">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div id="jsonView" style="display:none">
+            <pre id="jsonContent"></pre>
+          </div>
+        </div>
+
+        <!-- Saved files panel -->
+        <div class="rtab-panel" id="rtab-files">
+          <div class="files-toolbar">
+            <button class="btn btn-outline btn-sm" id="refreshFiles">↺ Refresh</button>
+            <span class="files-hint">Files are saved under <code>output/</code></span>
+          </div>
+          <div id="filesTree" class="files-tree">
+            <div class="empty-state"><div class="empty-icon">📂</div><p>No saved files yet.</p></div>
+          </div>
+        </div>
+
+        <!-- Token usage panel -->
+        <div class="rtab-panel" id="rtab-tokens">
+          <div class="token-panel">
+            <div class="token-summary" id="tokenSummary">
+              <div class="token-stat">
+                <span class="ts-label">Input tokens</span>
+                <span class="ts-value" id="tsInput">0</span>
+              </div>
+              <div class="token-stat">
+                <span class="ts-label">Output tokens</span>
+                <span class="ts-value" id="tsOutput">0</span>
+              </div>
+              <div class="token-stat">
+                <span class="ts-label">Total tokens</span>
+                <span class="ts-value" id="tsTotal">0</span>
+              </div>
+              <div class="token-stat highlight">
+                <span class="ts-label">Est. cost</span>
+                <span class="ts-value" id="tsCost">$0.0000</span>
+              </div>
+            </div>
+            <div class="token-breakdown" id="tokenBreakdown"></div>
+            <div class="token-calls">
+              <div class="tc-header">Call history</div>
+              <div id="tokenCallList" class="tc-list"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- .results-area -->
+    </main>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+# ==============================================================================
+# MASTER PROJECT-WIDE GITIGNORE
+# Coordinates files across Python, Node.js, and Scraper microservices.
+# Covers: Variables, Dynamic Outputs, Critical Docs, Sessions, and System Env.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. ENVIRONMENT VARIABLES & SECRETS ("all the variables")
+# ------------------------------------------------------------------------------
+# Ignore all environment configuration files and secret/credential keys
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+*.env.*
+.secrets
+secrets.json
+credentials.json
+*credentials*
+*credential*
+*token*
+
+# Cryptographic private keys and certificates
+*.pem
+*.key
+*.keychain
+*.p12
+*.pfx
+*.crt
+*.der
+*.csr
+*.cer
+
+# ------------------------------------------------------------------------------
+# 2. SESSIONS & AUTHENTICATION STATES ("sessions")
+# ------------------------------------------------------------------------------
+# Ignore browser sessions, crawler auth states, and runtime state files
+cookies.json
+*.cookies
+*.session
+.session/
+session/
+sessions/
+auth_state.json
+*auth_state*
+.playwright/
+pw_state.json
+
+# Test and linter runtime cache states
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+.ipynb_checkpoints/
+.webassets-cache
+.eslintcache
+
+# ------------------------------------------------------------------------------
+# 3. DYNAMIC OUTPUT FILES, DATASETS & BUILD ARTIFACTS ("outputs")
+# ------------------------------------------------------------------------------
+# Crawler and scraper-generated dynamic output directories
+crawled_data/
+output/
+outputs/
+snapshot_dumps/
+GMaps Data/
+target/
+dist/
+build/
+out/
+bin/
+obj/
+
+# Specific output and text report dumps
+output.csv
+output.json
+heifer_full_content.txt
+test.csv
+fro.txt
+
+# Global dynamic spreadsheet and CSV output files (frequently changing datasets)
+*.csv
+*.xlsx
+*.xls
+*.tsv
+*.parquet
+*.dxt
+
+# Package build files and caching
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.dylib
+*.dll
+*.exe
+*.egg-info/
+.eggs/
+develop-eggs/
+eggs/
+sdist/
+wheels/
+*.egg
+MANIFEST
+
+# Logging outputs
+*.log
+logs/
+*.log.*
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Databases and related lock/journal files
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.sql
+*.mdb
+*.ldf
+*.sdf
+
+# ------------------------------------------------------------------------------
+# 4. CRITICAL & SENSITIVE DOCUMENTS ("critical docs")
+# ------------------------------------------------------------------------------
+# Prevent committing sensitive physical documents, spreadsheets, or printouts
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.odt
+*.rtf
+*invoice*
+*receipt*
+*passport*
+*license*
+*statement*
+*confidential*
+*financial*
+
+# ------------------------------------------------------------------------------
+# 5. VIRTUAL ENVIRONMENTS & DEPENDENCIES
+# ------------------------------------------------------------------------------
+# Python Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+__pypackages__/
+.pdm-build/
+.pdm.toml
+.pdm-python
+blog/
+scrape/
+
+# Node.js dependencies (for frontend applications)
+node_modules/
+.npm/
+
+# ------------------------------------------------------------------------------
+# 6. IDE & SYSTEM FILES
+# ------------------------------------------------------------------------------
+# Editors (VS Code, Cursor, PyCharm, OS-specific)
+.vscode/
+.idea/
+.spyderproject
+.spyproject
+.ropeproject
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# AI / Tool-specific files
+.cursor/
+.cursorignore
+.cursorindexingignore
+.claude/*
+!.claude/settings.json
+.opencode/plans
+.kiro/
+
+# ------------------------------------------------------------------------------
+# 7. GIT CONFIGURATION EXCEPTIONS (UN-IGNORE NECESSARY CONFIGS)
+# ------------------------------------------------------------------------------
+# Explicitly ensure essential configurations are NOT ignored if nested in folders
+!**/manifest.json
+!**/mcp.json
+!**/.mcp.json
+!**/pyproject.toml
+!**/package.json
+!**/requirements.txt
+!**/docker-compose*.yml
+!**/Dockerfile
+!**/README.md
+!**/CLAUDE.md
+!**/SAAS_DASHBOARD_DESIGN.md

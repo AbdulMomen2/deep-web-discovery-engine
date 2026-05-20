@@ -1,0 +1,12 @@
+requests
+pydantic
+openai
+duckduckgo-search
+scikit-learn
+python-dotenv
+beautifulsoup4
+html2text
+pandas
+lxml
+
+#pip install fastapi uvicorn sqlmodel psycopg2-binary python-dotenv

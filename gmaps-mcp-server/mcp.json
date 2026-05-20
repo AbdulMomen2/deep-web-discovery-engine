@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "gmaps-scraper": {
+      "type": "stdio",
+      "command": "/home/momen/ZERO2AI/SEO/crawler/venv/bin/python3",
+      "args": ["/home/momen/ZERO2AI/SEO/crawler/map/mcp_server.py"],
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      }
+    }
+  }
+}

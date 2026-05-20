@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniView Pro | The Ultra-Premium File Experience</title>
+    <meta name="description" content="Professional file viewing workspace for Markdown and CSV. Built for precision and beauty.">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Premium Dependencies -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.1/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.2.4/dist/mermaid.min.js"></script>
+    
+    <!-- Code Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/tokyo-night-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+</head>
+<body>
+
+    <div class="mesh-bg"></div>
+
+    <div class="workspace">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <i data-lucide="layers" style="color: white; width: 20px;"></i>
+                </div>
+                <div class="logo-text">OmniView Pro</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <div class="nav-label">Workspace</div>
+                    <div class="nav-item active" onclick="showDashboard()">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </div>
+                    <div class="nav-item" onclick="document.getElementById('global-upload').click()">
+                        <i data-lucide="plus-circle"></i>
+                        <span>Open File</span>
+                        <input type="file" id="global-upload" class="hidden-input" style="display:none" multiple onchange="handleGlobalUpload(event)">
+                    </div>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-label">Recent Files</div>
+                    <div id="recent-files-list">
+                        <!-- Dynamic content -->
+                        <div style="padding: 0 1rem; font-size: 0.8rem; color: var(--text-dark);">No recent files</div>
+                    </div>
+                </div>
+
+                <div class="nav-group" style="margin-top: auto;">
+                    <div class="nav-item">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <header class="top-bar">
+                <div class="tabs-container" id="tabs-bar">
+                    <!-- Tabs go here -->
+                </div>
+
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <div class="search-box">
+                        <i data-lucide="search" style="width: 16px; color: var(--text-dark);"></i>
+                        <input type="text" placeholder="Search in file..." id="file-search">
+                    </div>
+                    <button class="btn-glass" id="theme-toggle">
+                        <i data-lucide="sun"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="canvas" id="canvas">
+                <!-- Landing State (Default) -->
+                <div id="landing-state" class="empty-state">
+                    <h1 style="font-size: 3.5rem; margin-bottom: 1rem; font-family: 'Outfit';">Welcome to the Pro Workspace</h1>
+                    <p style="color: var(--text-muted); max-width: 500px; margin-bottom: 3rem; line-height: 1.6;">
+                        Experience the next generation of file viewing. Drag your documents into the portal below to begin your journey.
+                    </p>
+                    
+                    <div class="drop-zone-pro" id="drop-zone">
+                        <div class="logo-icon" style="width: 64px; height: 64px; margin-bottom: 1rem;">
+                            <i data-lucide="upload" style="width: 32px;"></i>
+                        </div>
+                        <h3 style="font-size: 1.5rem;">Drop files to teleport</h3>
+                        <p style="color: var(--text-muted);">Supports .md, .csv, .json, .txt</p>
+                        
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button class="btn-glow" onclick="document.getElementById('global-upload').click()">Browse Files</button>
+                            <button class="btn-glass" onclick="openPasteModal()">
+                                <i data-lucide="clipboard"></i> Paste
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Viewer State (Hidden by default) -->
+                <div id="viewer-state" style="display: none; animation: fadeIn 0.5s ease;">
+                    <div id="active-content-container">
+                        <!-- Dynamic content based on file type -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contextual Toolbar (Appears for specific types) -->
+            <div id="context-toolbar" style="position: absolute; bottom: 2rem; right: 2rem; display: flex; gap: 10px;">
+                <!-- Content injected via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Paste Modal -->
+    <div id="paste-modal" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 2rem;">
+        <div style="background: var(--bg-sidebar); border: 1px solid var(--border-bright); border-radius: var(--radius-xl); width: 100%; max-width: 800px; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-family: 'Outfit';">Paste Document Content</h2>
+                <button class="btn-glass" onclick="closePasteModal()" style="padding: 0.5rem;"><i data-lucide="x"></i></button>
+            </div>
+            <textarea id="paste-input" style="width: 100%; height: 400px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.5rem; color: white; font-family: 'JetBrains Mono'; resize: none; margin-bottom: 1.5rem;" placeholder="Paste CSV or Markdown content here..."></textarea>
+            <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                <button class="btn-glass" onclick="closePasteModal()">Cancel</button>
+                <button class="btn-glow" onclick="handlePasteAction()">Analyze & Open</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide
+        lucide.createIcons();
+        // Initialize Mermaid
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    </script>
+</body>
+</html>

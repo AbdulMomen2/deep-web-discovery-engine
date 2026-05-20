@@ -1,0 +1,63 @@
+{
+  "profile": {
+    "full_name": "",
+    "headline": "",
+    "profile_url": "",
+    "location": "",
+    "connections": 0,
+    "followers": 0,
+    "about": "",
+    "profile_photo_url": ""
+  },
+  "current_role": {
+    "title": "",
+    "company_name": "",
+    "company_url": "",
+    "started_at": "",
+    "tenure_months": 0,
+    "is_new_role": false
+  },
+  "company": {
+    "industry": "",
+    "headcount": "",
+    "headcount_growth_6m": "",
+    "funding_stage": "",
+    "last_funding_date": "",
+    "last_funding_amount": "",
+    "is_hiring": false,
+    "open_roles_count": 0,
+    "tech_stack": []
+  },
+  "activity": {
+    "last_post_date": "",
+    "posts_last_30d": 0,
+    "avg_engagement_per_post": 0,
+    "recent_post_topics": [],
+    "recent_comments_topics": [],
+    "competitor_pages_followed": [],
+    "influencers_followed": []
+  },
+  "signals": {
+    "changed_jobs_recently": false,
+    "days_since_job_change": null,
+    "company_raised_funding": false,
+    "days_since_funding": null,
+    "posted_about_pain_point": false,
+    "pain_point_keywords_found": [],
+    "commented_on_competitor_post": false,
+    "hiring_for_role_type": ""
+  },
+  "enrichment": {
+    "email": "",
+    "email_confidence": 0,
+    "phone": "",
+    "company_domain": "",
+    "apollo_id": "",
+    "linkedin_sales_nav_id": ""
+  },
+  "meta": {
+    "scraped_at": "",
+    "source": "",
+    "scrape_run_id": ""
+  }
+}

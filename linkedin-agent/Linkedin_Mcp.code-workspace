@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"name": "Linkedin_Mcp",
+			"path": ".."
+		},
+		{
+			"name": "crawler",
+			"path": "../../../ZERO2AI/SEO/crawler"
+		},
+		{
+			"name": "crawler_pipeline",
+			"path": "../../crawler_pipeline"
+		}
+	],
+	"settings": {
+		"kiroAgent.configureMCP": "Disabled"
+	}
+}

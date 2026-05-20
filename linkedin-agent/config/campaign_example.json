@@ -1,0 +1,219 @@
+{
+  "campaign_id": "saas-founders-bd",
+  "campaign_name": "SaaS Founders Bangladesh",
+  "product": "AI-powered lead generation and outreach automation for B2B SaaS companies",
+  "icp": {
+    "entity_type": "person",
+    "categories": [
+      "Founder",
+      "CEO",
+      "Co-Founder",
+      "Chief Executive Officer",
+      "Entrepreneur"
+    ],
+    "industries": [
+      "Software Development",
+      "Information Technology",
+      "SaaS",
+      "Technology"
+    ],
+    "countries": ["Bangladesh"],
+    "cities": ["Dhaka", "Chittagong", "Chattogram"],
+    "company_size_range": {
+      "min": 5,
+      "max": 200
+    },
+    "exclude_company_sizes": [],
+    "roles": [
+      "Founder",
+      "CEO",
+      "Co-Founder"
+    ],
+    "seniority_levels": [
+      "C-level",
+      "Founder"
+    ],
+    "hard_constraints": [
+      {
+        "field": "location.country",
+        "operator": "in",
+        "value": ["Bangladesh"],
+        "reason": "Currently only serving Bangladesh market"
+      }
+    ]
+  },
+  "scoring": {
+    "signal_weights": {
+      "changed_jobs": {
+        "weight": 35,
+        "hot_window_days": 30,
+        "warm_window_days": 60,
+        "cold_window_days": 90
+      },
+      "posted_pain_point": {
+        "weight": 45,
+        "hot_window_days": 7,
+        "warm_window_days": 14,
+        "cold_window_days": 30
+      },
+      "posted_about_topic": {
+        "weight": 20,
+        "hot_window_days": 14,
+        "warm_window_days": 30,
+        "cold_window_days": 60
+      },
+      "commented_on_competitor": {
+        "weight": 25,
+        "hot_window_days": 14,
+        "warm_window_days": 30,
+        "cold_window_days": 60
+      },
+      "liked_competitor_post": {
+        "weight": 10,
+        "hot_window_days": 14,
+        "warm_window_days": 30,
+        "cold_window_days": 60
+      },
+      "follows_competitor": {
+        "weight": 15,
+        "hot_window_days": 999,
+        "warm_window_days": 999,
+        "cold_window_days": 999
+      },
+      "follows_influencer": {
+        "weight": 8,
+        "hot_window_days": 999,
+        "warm_window_days": 999,
+        "cold_window_days": 999
+      },
+      "asked_for_recommendation": {
+        "weight": 50,
+        "hot_window_days": 3,
+        "warm_window_days": 7,
+        "cold_window_days": 14
+      },
+      "announced_initiative": {
+        "weight": 30,
+        "hot_window_days": 14,
+        "warm_window_days": 30,
+        "cold_window_days": 60
+      },
+      "hiring_signal": {
+        "weight": 35,
+        "hot_window_days": 14,
+        "warm_window_days": 30,
+        "cold_window_days": 60
+      },
+      "raised_funding": {
+        "weight": 40,
+        "hot_window_days": 30,
+        "warm_window_days": 60,
+        "cold_window_days": 90
+      },
+      "rapid_headcount_growth": {
+        "weight": 30,
+        "hot_window_days": 30,
+        "warm_window_days": 60,
+        "cold_window_days": 90
+      },
+      "new_product_launch": {
+        "weight": 35,
+        "hot_window_days": 14,
+        "warm_window_days": 30,
+        "cold_window_days": 60
+      },
+      "entered_new_market": {
+        "weight": 30,
+        "hot_window_days": 30,
+        "warm_window_days": 60,
+        "cold_window_days": 90
+      },
+      "no_website": {
+        "weight": 0,
+        "hot_window_days": 999,
+        "warm_window_days": 999,
+        "cold_window_days": 999
+      },
+      "no_domain": {
+        "weight": 0,
+        "hot_window_days": 999,
+        "warm_window_days": 999,
+        "cold_window_days": 999
+      },
+      "low_rating": {
+        "weight": 0,
+        "hot_window_days": 999,
+        "warm_window_days": 999,
+        "cold_window_days": 999
+      },
+      "high_reviews_low_rating": {
+        "weight": 0,
+        "hot_window_days": 999,
+        "warm_window_days": 999,
+        "cold_window_days": 999
+      },
+      "new_listing": {
+        "weight": 0,
+        "hot_window_days": 999,
+        "warm_window_days": 999,
+        "cold_window_days": 999
+      },
+      "no_hours_listed": {
+        "weight": 0,
+        "hot_window_days": 999,
+        "warm_window_days": 999,
+        "cold_window_days": 999
+      },
+      "facebook_as_website": {
+        "weight": 0,
+        "hot_window_days": 999,
+        "warm_window_days": 999,
+        "cold_window_days": 999
+      },
+      "posted_job_recently": {
+        "weight": 30,
+        "hot_window_days": 14,
+        "warm_window_days": 30,
+        "cold_window_days": 60
+      },
+      "multiple_open_roles": {
+        "weight": 25,
+        "hot_window_days": 30,
+        "warm_window_days": 60,
+        "cold_window_days": 90
+      },
+      "hiring_for_role_type": {
+        "weight": 28,
+        "hot_window_days": 14,
+        "warm_window_days": 30,
+        "cold_window_days": 60
+      }
+    },
+    "tier_thresholds": {
+      "T1": 70,
+      "T2": 40,
+      "T3": 20,
+      "drop": 0
+    }
+  },
+  "outreach": {
+    "pain_angle": "You're building a SaaS company in Bangladesh, which means you're competing globally while operating locally. Your biggest challenge isn't building the product — it's finding the right customers and getting them to respond. You're spending hours manually researching leads on LinkedIn, crafting personalized messages, and following up, when you should be focusing on product and strategy. Every hour spent on manual outreach is an hour not spent on growth.",
+    "product_value_prop": "An AI-powered lead generation and outreach system that finds your ideal customers on LinkedIn, analyzes their activity to detect buying signals, and writes personalized messages that actually get responses. Built specifically for B2B SaaS founders who need to scale outbound without hiring a sales team.",
+    "social_proof_options": [
+      "We've helped 3 SaaS founders in Dhaka go from 0 to 50+ qualified conversations in their first month",
+      "Our system analyzes 1000+ LinkedIn profiles per day to find founders actively looking for solutions like yours",
+      "SaaS founders using our system report 3-5x higher response rates compared to manual outreach"
+    ],
+    "primary_channel": "linkedin",
+    "fallback_channel": "email",
+    "tone_guidance": "Direct, founder-to-founder. No corporate speak. Acknowledge the specific challenges of building SaaS in Bangladesh. Show you understand their world. Be helpful first, salesy never. Use short sentences. Get to the point fast.",
+    "call_to_action": "A 10-minute call to show you exactly how the system works with your ICP",
+    "competitor_names": [
+      "Apollo",
+      "Lemlist",
+      "Instantly",
+      "Smartlead",
+      "Clay"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "_comment": "Bangladesh market SEO rules. Change company_name and niche for any site.",
+
+  "company_name": "WayanadCraft",
+  "niche": "organic spices and natural food products from Kerala, India",
+  "target_market": "Bangladesh",
+  "target_cities": ["Dhaka", "Chittagong", "Sylhet", "Rajshahi"],
+  "currency": "BDT",
+  "origin": "Kerala, India (Wayanad region)",
+
+  "sqa_rules": {
+    "description": "Real queries Bangladeshi consumers type on Google",
+    "query_mix": "1 informational + 1 navigational + 3 transactional",
+    "must_include": [
+      "buy intent keywords (কিনতে চাই, অর্ডার করুন, দাম কত)",
+      "BD city names (Dhaka, Chittagong, Sylhet)",
+      "delivery phrases (ঢাকায় ডেলিভারি, অনলাইনে কিনুন)",
+      "origin reference (কেরালার মশলা, ওয়ায়ানাড থেকে আনা)"
+    ],
+    "language": "Natural urban Bangladeshi Bengali — mix English loanwords (organic, delivery, online)"
+  },
+
+  "word_rules": {
+    "description": "SEO keyword phrases for blog titles, meta tags, Google Ads",
+    "phrase_length": "3-5 words",
+    "keyword_mix": "1 primary + 2 secondary + 2 LSI/semantic",
+    "trust_signals": ["organic", "certified", "farm-fresh", "chemical-free", "pure", "authentic"],
+    "bd_angle": ["বাংলাদেশে", "অনলাইন", "সেরা দাম", "ঢাকায় ডেলিভারি", "কেরালার"],
+    "language": "Clean Bengali — directly usable in SEO tools and meta tags"
+  },
+
+  "industry_rules": {
+    "description": "B2B prompts for importers, procurement managers, health brands",
+    "tone": "Formal, analytical, evaluation-oriented",
+    "cover_topics": [
+      "supplier vetting and quality assurance",
+      "BSTI standards and halal certification for BD market",
+      "Bangladesh import duty on spices",
+      "NPOP/PGS-India certification validity in Bangladesh",
+      "health brand sourcing and market entry strategy"
+    ],
+    "language": "Professional institutional Bengali — formal register"
+  },
+
+  "do_not_translate": ["NPOP", "BSTI", "FSSAI", "PGS-India", "BDT", "BPKP"]
+}

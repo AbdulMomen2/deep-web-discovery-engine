@@ -1,0 +1,3 @@
+# !pip install langgraph langchain_groq langchain_community playwright beautifulsoup4 playwright-stealth
+# !playwright install
+pip install -U ddgs
